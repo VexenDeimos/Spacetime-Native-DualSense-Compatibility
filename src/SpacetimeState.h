@@ -20,7 +20,11 @@ inline bool matchesActiveFlag(const uint8_t* store,const uint8_t* read) {
 
 enum Lamp : unsigned { Release=0, Off=1, Steady=2 };
 inline Lamp lampFor(const Binding& b,bool edgeMapped,bool enabled,uint8_t active) {
-    if(!enabled || edgeMapped || b.all!=Mute || active>1) return Release;
+    if(!enabled || b.all!=Mute) return Release;
+    // Releasing ownership lets native USB reports turn the light back on.
+    // While Edge replaces Mute, renew Off regardless of Bullet Time state.
+    if(edgeMapped) return Off;
+    if(active>1) return Release;
     return active?Steady:Off;
 }
 

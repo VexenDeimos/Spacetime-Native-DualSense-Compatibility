@@ -11,7 +11,12 @@ int main() {
     VERIFY(lampFor(mute,false,true,1)==Steady);
     VERIFY(lampFor(mute,false,false,1)==Release);
     VERIFY(lampFor(mute,false,true,2)==Release);
-    VERIFY(lampFor(mute,true,true,1)==Release);
+    VERIFY(lampFor(mute,true,true,0)==Off);
+    VERIFY(lampFor(mute,true,true,1)==Off);
+    VERIFY(lampFor(mute,true,true,2)==Off);
+    VERIFY(lampFor(mute,true,false,1)==Release);
+    VERIFY(lampFor(other,true,true,1)==Release);
+    VERIFY(lampFor(combo,true,true,0)==Release);
     VERIFY(lampFor(other,false,true,1)==Release);
     VERIFY(lampFor(combo,false,true,1)==Release);
     uint8_t wx[]={0x88,0x05,0x8c,0xb1,0x0a,0x00};
@@ -60,7 +65,9 @@ int main() {
         VERIFY(tick(Mute));
         VERIFY(!tick(Mute));
         VERIFY(!tick(0));
+        VERIFY(lampFor(mute,r.takeover,true,1)==Steady);
         VERIFY(r.update(true));
+        VERIFY(lampFor(mute,r.takeover,true,1)==Off);
         VERIFY(!r.update(true));
         VERIFY(!tick(Mute));
         VERIFY(tick(Mute,true));
@@ -69,7 +76,10 @@ int main() {
         VERIFY(!tick(0));
         VERIFY(!tick(0,true,true,true));
         VERIFY(tick(0,true));
+        VERIFY(lampFor(mute,r.takeover,true,0)==Off);
         VERIFY(r.update(false));
+        VERIFY(lampFor(mute,r.takeover,true,0)==Off);
+        VERIFY(lampFor(mute,r.takeover,true,1)==Steady);
         VERIFY(!tick(Mute,true));
         VERIFY(!tick(0));
         VERIFY(tick(Mute));

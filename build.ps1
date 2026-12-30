@@ -1,5 +1,5 @@
 #Requires -Version 7.0
-# Spacetime - Native DualSense Compatibility v1.0.0
+# Spacetime - Native DualSense Compatibility v1.0.1
 [CmdletBinding()]
 param([switch]$VerifyOnly, [string]$InstalledDll)
 Set-StrictMode -Version Latest
@@ -23,20 +23,20 @@ function Test-SpacetimeRelease {
     }
     $ascii = [Text.Encoding]::ASCII
     $text = $ascii.GetString($bytes)
-    # Data version 1, packed plugin version 0x01000000, then the plugin name.
-    $header = $ascii.GetString([byte[]]@(1,0,0,0,0,0,0,1)) + $project + [char]0
+    # Data version 1, packed plugin version 0x01000010, then the plugin name.
+    $header = $ascii.GetString([byte[]]@(1,0,0,0,16,0,0,1)) + $project + [char]0
     $start = $text.IndexOf($header, [StringComparison]::Ordinal)
     if ($start -lt 0 -or [BitConverter]::ToUInt32($bytes, ($start+528)) -ne 0x01100F40 -or
         -not $text.Contains('SFSEPlugin_Version') -or -not $text.Contains('SFSEPlugin_Load') -or
-        -not $text.Contains('Spacetime DualSense Compatibility v1.0.0')) {
-        throw 'Expected Spacetime compatibility v1.0.0 for Starfield 1.16.244.0.'
+        -not $text.Contains('Spacetime DualSense Compatibility v1.0.1')) {
+        throw 'Expected Spacetime compatibility v1.0.1 for Starfield 1.16.244.0.'
     }
     $info = [Diagnostics.FileVersionInfo]::GetVersionInfo($Path)
-    if ($info.FileVersion -ne '1.0.0.0' -or $info.ProductVersion -ne '1.0.0.0' -or
-        $info.FileMajorPart -ne 1 -or $info.FileMinorPart -or $info.FileBuildPart -or $info.FilePrivatePart -or
-        $info.ProductMajorPart -ne 1 -or $info.ProductMinorPart -or $info.ProductBuildPart -or $info.ProductPrivatePart -or
+    if ($info.FileVersion -ne '1.0.1.0' -or $info.ProductVersion -ne '1.0.1.0' -or
+        $info.FileMajorPart -ne 1 -or $info.FileMinorPart -or $info.FileBuildPart -ne 1 -or $info.FilePrivatePart -or
+        $info.ProductMajorPart -ne 1 -or $info.ProductMinorPart -or $info.ProductBuildPart -ne 1 -or $info.ProductPrivatePart -or
         $info.IsPreRelease -or $info.IsDebug -or $info.OriginalFilename -ne "$project.dll") {
-        throw 'Expected release file and product versions 1.0.0.0 with no debug or prerelease flags.'
+        throw 'Expected release file and product versions 1.0.1.0 with no debug or prerelease flags.'
     }
 }
 
@@ -50,7 +50,7 @@ function Show-SpacetimeRelease {
         }
         Write-Host 'PASS  Installed DLL matches the staged release byte for byte.'
     }
-    Write-Host 'PASS  Spacetime - Native DualSense Compatibility v1.0.0 | Windows x64 | File/Product 1.0.0.0'
+    Write-Host 'PASS  Spacetime - Native DualSense Compatibility v1.0.1 | Windows x64 | File/Product 1.0.1.0'
     Write-Host "DLL     $dll"
     Write-Host "SHA256  $hash"
     Write-Host "INI     $ini"

@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.1
+
+- Keep the Mute light off while an active SAD Edge assignment replaces the default Mute shortcut, including during Bullet Time.
+- Restore the normal Bullet Time light when the Edge assignment is removed. Preserve platform control when the indicator is disabled or another INI shortcut is configured.
+
 ## v1.0.0
 
 First public release of Spacetime – Native DualSense Compatibility for Spacetime 1.3.0 and Starfield 1.16.244.0.

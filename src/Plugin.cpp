@@ -350,12 +350,12 @@ SetupTask setup;
 }
 }
 extern "C" __declspec(dllexport) const spacetime::VersionInfo SFSEPlugin_Version={
-    1,0x01000000u,"Spacetime_DualSenseCompatibility","VexenDeimos",0,0,{spacetime::gameVersion},0,0,0
+    1,0x01000010u,"Spacetime_DualSenseCompatibility","VexenDeimos",0,0,{spacetime::gameVersion},0,0,0
 };
 extern "C" __declspec(dllexport) bool SFSEPlugin_Load(const spacetime::SFSE* sfse) {
     using namespace spacetime;
     beginLog();
-    message("Spacetime DualSense Compatibility v1.0.0");
+    message("Spacetime DualSense Compatibility v1.0.1");
     if(!sfse || !sfse->query || sfse->runtime!=gameVersion) { message("Unsupported Starfield runtime.");return false; }
     if(!readConfig()) {message("Inactive: invalid Shortcut or HoldMilliseconds in companion INI.");return true;}
     auto tasks=static_cast<TaskAPI*>(sfse->query(4));

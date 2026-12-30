@@ -1,8 +1,8 @@
 # Spacetime – Native DualSense Compatibility
 
-**v1.0.0** · Windows x64 · Starfield 1.16.244.0 · Spacetime 1.3.0
+**v1.0.1** · Windows x64 · Starfield 1.16.244.0 · Spacetime 1.3.0
 
-Press the Mute button below the PS button to start Bullet Time. Press it again to stop. The Mute light follows Bullet Time even when you use Spacetime's original hotkey. Holding the button triggers the action once.
+Press the Mute button below the PS button to start Bullet Time. Press it again to stop. With the default Mute shortcut, the light follows Bullet Time even when you use Spacetime's original hotkey. Holding the button triggers the action once.
 
 This independent SFSE plugin supports DualSense and DualSense Edge. It leaves the original Spacetime files, keyboard and mouse bindings, and gameplay settings intact.
 
@@ -42,7 +42,7 @@ Close Starfield before editing `Spacetime_DualSenseCompatibility.ini`. Changes a
 |---|---|---|
 | `Shortcut` | `Mute` | One button or a combination of up to three, such as `L2+R3`. Hold the modifiers and press the last button. |
 | `HoldMilliseconds` | `0` | Set a hold duration from 0 to 3000 milliseconds. |
-| `MuteIndicator` | `1` | Follow Bullet Time while Mute is the sole shortcut. |
+| `MuteIndicator` | `1` | Follow Bullet Time with the Mute shortcut. Keep the lamp off while SAD replaces Mute with an Edge assignment. Set to 0 for normal device control. |
 | `OfferEdgeAction` | `1` | Offer the action to SAD's Edge menu when the API is available. |
 | `Diagnostics` | `0` | Set to 1 to log shortcut decisions and light changes. |
 
@@ -52,7 +52,9 @@ The INI lists the accepted button names. Buttons retain their existing game and 
 
 In SAD's **Edge** tab, choose an Edge button, select **Spacetime → Toggle Bullet Time**, then choose **Apply and Save All**. Remove any unwanted additional targets on that button. Only one Edge button can own the Spacetime action at a time.
 
-An active Edge assignment takes priority over the INI shortcut and releases the Mute light to normal device control. Remove the Edge assignment and save to restore the INI shortcut. SAD stores the assignment in `StarfieldDualSense.toml`. If Spacetime or its compatibility patch is disabled, SAD keeps the saved assignment as unavailable and restores it when the action registers again.
+An active Edge assignment takes priority over the INI shortcut. With `Shortcut=Mute` and `MuteIndicator=1`, the light stays off while the assignment is active. The platform can still mute the microphone when you press Mute, even with the lamp dark. Remove the assignment and save to restore the INI shortcut and light behavior. Other INI shortcuts leave the light under normal device control.
+
+SAD stores the assignment in `StarfieldDualSense.toml`. If Spacetime or its compatibility patch is disabled, SAD keeps the saved assignment as unavailable and restores it when the action registers again.
 
 ## Building from source
 
@@ -74,7 +76,7 @@ python .\tests\reference.py "C:\path\to\BulletTimeNative.dll" .\dist\SFSE\Plugin
 
 ## Troubleshooting
 
-After closing Starfield, check `Documents\My Games\Starfield\SFSE\Logs\Spacetime_DualSenseCompatibility.log`. Look for `Spacetime DualSense Compatibility v1.0.0` followed by the controller connection and optional SAD registration status. If the installed Spacetime DLL differs from the supported build, the patch stays inactive and logs the reason.
+After closing Starfield, check `Documents\My Games\Starfield\SFSE\Logs\Spacetime_DualSenseCompatibility.log`. Look for `Spacetime DualSense Compatibility v1.0.1` followed by the controller connection and optional SAD registration status. If the installed Spacetime DLL differs from the supported build, the patch stays inactive and logs the reason.
 
 ## Credits
 

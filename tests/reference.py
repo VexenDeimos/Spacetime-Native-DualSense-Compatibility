@@ -47,17 +47,17 @@ if len(sys.argv)>2:
     ex=exports(pe)
     check(set(ex)=={b'SFSEPlugin_Version',b'SFSEPlugin_Load'},'SFSE exports')
     v=pe.get_data(ex[b'SFSEPlugin_Version'],0x25c)
-    check(unpack_from('<II',v)==(1,0x01000000),'SFSE version must be v1.0.0')
+    check(unpack_from('<II',v)==(1,0x01000010),'SFSE version must be v1.0.1')
     check(v[8:264].split(b'\0')[0]==b'Spacetime_DualSenseCompatibility' and unpack_from('<I',v,528)[0]==0x01100f40,'companion version block')
     meta=pe.VS_FIXEDFILEINFO[0]
-    check((meta.FileVersionMS,meta.FileVersionLS)==(0x10000,0),'Windows file version')
-    check((meta.ProductVersionMS,meta.ProductVersionLS)==(0x10000,0),'Windows product version')
+    check((meta.FileVersionMS,meta.FileVersionLS)==(0x10000,0x10000),'Windows file version')
+    check((meta.ProductVersionMS,meta.ProductVersionLS)==(0x10000,0x10000),'Windows product version')
     check(meta.FileFlags==0 and meta.FileType==2,'release DLL flags')
     strings=next(block.StringTable[0].entries for group in pe.FileInfo for block in group if block.Key==b'StringFileInfo')
-    check(strings[b'FileVersion']==strings[b'ProductVersion']==b'1.0.0.0','Windows version labels')
+    check(strings[b'FileVersion']==strings[b'ProductVersion']==b'1.0.1.0','Windows version labels')
     check(strings[b'FileDescription']==b'Spacetime - Native DualSense Compatibility','release description')
-    check(b'Spacetime DualSense Compatibility v1.0.0\0' in addon,'startup version')
-    print('PASS  SFSE v1.0.0, Windows file/product 1.0.0.0, release flags and startup version')
+    check(b'Spacetime DualSense Compatibility v1.0.1\0' in addon,'startup version')
+    print('PASS  SFSE v1.0.1, Windows file/product 1.0.1.0, release flags and startup version')
     imports={i.name for mod in pe.DIRECTORY_ENTRY_IMPORT for i in mod.imports}
     check(not imports.intersection({b'SendInput',b'keybd_event',b'mouse_event',b'HidD_SetOutputReport',b'HidD_SetFeature',b'WritePrivateProfileStringW',b'WritePrivateProfileStringA'}),'unexpected output import')
     for sym in (b'SAD_SetCompanionMuteLedV1',b'SAD_RegisterEdgeActionV1',b'SAD_IsEdgeActionMappedV1',b'SAD_TakeEdgeActionV1',b'SAD_CompanionGameplayBlockV1'):
